@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Аренда Сити — Коммерческая недвижимость на продажу</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  background: #1a1a1a;
+  color: #333;
+  -webkit-font-smoothing: antialiased;
+}
+
+.slide {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto 20px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  position: relative;
+  overflow: hidden;
+  background: white;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Title */
+.slide-title {
+  background: #d32f2f;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 24px;
+  gap: 20px;
+}
+
+.logo-wrap {
+  background: white;
+  border-radius: 16px;
+  padding: 20px 40px;
+  display: inline-block;
+  margin-bottom: 10px;
+}
+
+.logo-wrap img { max-width: 220px; width: 100%; height: auto; display: block; }
+
+.slide-title h1 {
+  font-size: 28px;
+  font-weight: 800;
+  color: white;
+  text-transform: uppercase;
+  line-height: 1.2;
+  margin-bottom: 8px;
+}
+
+.slide-title .subtitle {
+  font-size: 16px;
+  color: white;
+  opacity: 0.9;
+  border-top: 2px solid rgba(255,255,255,0.4);
+  padding-top: 12px;
+  margin-top: 8px;
+  display: inline-block;
+}
+
+.slide-title .date {
+  font-size: 14px;
+  color: white;
+  opacity: 0.7;
+  margin-top: 20px;
+}
+
+.slide-title .website {
+  font-size: 15px;
+  color: white;
+  font-weight: 500;
+  background: rgba(255,255,255,0.15);
+  padding: 8px 20px;
+  border-radius: 20px;
+  display: inline-block;
+  margin-top: 15px;
+}
+
+/* Object */
+.slide-object { display: flex; flex-direction: column; }
+
+.header {
+  background: #d32f2f;
+  color: white;
+  padding: 16px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.header h2 {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.3;
+  flex: 1;
+}
+
+.header .price {
+  font-size: 18px;
+  font-weight: 800;
+  background: white;
+  color: #d32f2f;
+  padding: 8px 16px;
+  border-radius: 8px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Photos */
+.photo-gallery { width: 100%; }
+
+.photo-main {
+  width: 100%;
+  aspect-ratio: 4/3;
+  overflow: hidden;
+  background: #f0f0f0;
+  position: relative;
+}
+
+.photo-main img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.photo-thumbs {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  background: #f5f5f5;
+}
+
+.photo-thumb {
+  flex: 1;
+  aspect-ratio: 4/3;
+  overflow: hidden;
+  border-radius: 6px;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: border-color 0.2s;
+}
+
+.photo-thumb.active { border-color: #d32f2f; }
+
+.photo-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Info */
+.info-area {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+
+.info-block {
+  background: #fafafa;
+  border-radius: 10px;
+  padding: 12px 16px;
+  border-left: 4px solid #d32f2f;
+}
+
+.info-block .label {
+  font-size: 10px;
+  text-transform: uppercase;
+  color: #d32f2f;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+}
+
+.info-block .value {
+  font-size: 15px;
+  color: #333;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.feature-tag {
+  background: #ffebee;
+  color: #c62828;
+  padding: 5px 12px;
+  border-radius: 16px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Footer */
+.footer {
+  background: #fafafa;
+  padding: 14px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #eee;
+  gap: 10px;
+}
+
+.footer .contacts {
+  font-size: 11px;
+  color: #666;
+  line-height: 1.5;
+}
+
+.footer .contacts strong { color: #d32f2f; }
+
+.footer .logo-small { height: 28px; width: auto; }
+
+/* Desktop */
+@media (min-width: 640px) {
+  body { background: #2a2a2a; padding: 20px 0; }
+  .slide {
+    border-radius: 16px;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+  }
+}
+
+/* Print */
+@media print {
+  body { background: white; padding: 0; }
+  .slide {
+    box-shadow: none;
+    margin-bottom: 0;
+    page-break-after: always;
+    max-width: 100%;
+    border-radius: 0;
+  }
+  .photo-thumbs { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ====== SLIDE 1: TITLE ====== -->
+<div class="slide slide-title">
+  <div class="logo-wrap">
+    <img src="photos/logo.png" alt="Аренда Сити">
+  </div>
+  <h1>Коммерческая<br>недвижимость</h1>
+  <div class="subtitle">на продажу в г. Ангарск</div>
+  <div class="date">Июль 2026</div>
+  <div class="website">arendacity.com</div>
+</div>
+
+<!-- ====== SLIDE 2: 73 КВАРТАЛ, 6 ====== -->
+<div class="slide slide-object">
+  <div class="header">
+    <h2>📍 73-й квартал, 6</h2>
+    <div class="price">4 500 000 ₽</div>
+  </div>
+  <div class="photo-gallery">
+    <div class="photo-main" id="main-73">
+      <img src="photos/73_1.jpg" alt="Вид здания" id="img-73-1">
+    </div>
+    <div class="photo-thumbs">
+      <div class="photo-thumb active" onclick="switchPhoto('73', 1)"><img src="photos/73_1.jpg" alt=""></div>
+      <div class="photo-thumb" onclick="switchPhoto('73', 2)"><img src="photos/73_2.jpg" alt=""></div>
+      <div class="photo-thumb" onclick="switchPhoto('73', 3)"><img src="photos/73_3.jpg" alt=""></div>
+    </div>
+  </div>
+  <div class="info-area">
+    <div class="info-block">
+      <div class="label">Тип помещения</div>
+      <div class="value">Офис, цокольный этаж</div>
+    </div>
+    <div class="info-block">
+      <div class="label">Площадь</div>
+      <div class="value">190 м²</div>
+    </div>
+    <div class="info-block">
+      <div class="label">Ключевые характеристики</div>
+      <div class="value">Потолки 3 м, 2 входа, разгрузка, керамогранит</div>
+    </div>
+    <div class="features">
+      <span class="feature-tag">🔥 Отопление</span>
+      <span class="feature-tag">💧 Вода</span>
+      <span class="feature-tag">⚡ Электричество</span>
+      <span class="feature-tag">🪟 Большие окна</span>
+      <span class="feature-tag">🚪 2 входа</span>
+      <span class="feature-tag">🚚 Разгрузка</span>
+    </div>
+  </div>
+  <div class="footer">
+    <div class="contacts">
+      <strong>Менеджер Мария</strong><br>
+      📞 +7 (914) 944-68-00<br>
+      ✉️ arendacity38@yandex.ru
+    </div>
+    <img class="logo-small" src="photos/logo.png" alt="Аренда Сити">
+  </div>
+</div>
+
+<!-- ====== SLIDE 3: 78 КВАРТАЛ, 11 ====== -->
+<div class="slide slide-object">
+  <div class="header">
+    <h2>📍 78-й квартал, 11 — ул. Мира</h2>
+    <div class="price">2 800 000 ₽</div>
+  </div>
+  <div class="photo-gallery">
+    <div class="photo-main" id="main-78">
+      <img src="photos/78_1.jpg" alt="Вид здания" id="img-78-1">
+    </div>
+    <div class="photo-thumbs">
+      <div class="photo-thumb active" onclick="switchPhoto('78', 1)"><img src="photos/78_1.jpg" alt=""></div>
+      <div class="photo-thumb" onclick="switchPhoto('78', 2)"><img src="photos/78_2.jpg" alt=""></div>
+      <div class="photo-thumb" onclick="switchPhoto('78', 3)"><img src="photos/78_3.jpg" alt=""></div>
+    </div>
+  </div>
+  <div class="info-area">
+    <div class="info-block">
+      <div class="label">Тип помещения</div>
+      <div class="value">Офисное / торговое, цоколь</div>
+    </div>
+    <div class="info-block">
+      <div class="label">Площадь</div>
+      <div class="value">160 м²</div>
+    </div>
+    <div class="info-block">
+      <div class="label">Локация</div>
+      <div class="value">«Ангарские ворота» — улица Мира, отдельный вход</div>
+    </div>
+    <div class="info-block">
+      <div class="label">Планировка</div>
+      <div class="value">Открытое пространство + кабинеты, санузел</div>
+    </div>
+    <div class="features">
+      <span class="feature-tag">🚪 Отдельный вход</span>
+      <span class="feature-tag">🏢 Кабинеты</span>
+      <span class="feature-tag">🔥 Отопление</span>
+      <span class="feature-tag">💧 Вода</span>
+      <span class="feature-tag">🪟 Окна</span>
+    </div>
+  </div>
+  <div class="footer">
+    <div class="contacts">
+      <strong>Менеджер Мария</strong><br>
+      📞 +7 (914) 944-68-00<br>
+      ✉️ arendacity38@yandex.ru
+    </div>
+    <img class="logo-small" src="photos/logo.png" alt="Аренда Сити">
+  </div>
+</div>
+
+<!-- ====== SLIDE 4: 106 КВАРТАЛ, 7В ====== -->
+<div class="slide slide-object">
+  <div class="header">
+    <h2>📍 106-й квартал, 7В — ул. Карла Маркса</h2>
+    <div class="price">18 000 000 ₽</div>
+  </div>
+  <div class="photo-gallery">
+    <div class="photo-main" id="main-106">
+      <img src="photos/106_1.jpg" alt="Вид здания" id="img-106-1">
+    </div>
+    <div class="photo-thumbs">
+      <div class="photo-thumb active" onclick="switchPhoto('106', 1)"><img src="photos/106_1.jpg" alt=""></div>
+      <div class="photo-thumb" onclick="switchPhoto('106', 2)"><img src="photos/106_2.jpg" alt=""></div>
+      <div class="photo-thumb" onclick="switchPhoto('106', 3)"><img src="photos/106_3.jpg" alt=""></div>
+    </div>
+  </div>
+  <div class="info-area">
+    <div class="info-block">
+      <div class="label">Тип помещения</div>
+      <div class="value">Коммерческое, цокольный этаж</div>
+    </div>
+    <div class="info-block">
+      <div class="label">Площадь</div>
+      <div class="value">200 м²</div>
+    </div>
+    <div class="info-block">
+      <div class="label">Локация</div>
+      <div class="value">Центральная улица Карла Маркса, возможность второго входа</div>
+    </div>
+    <div class="info-block">
+      <div class="label">Состояние</div>
+      <div class="value">Хорошее, большие окна, туалет</div>
+    </div>
+    <div class="features">
+      <span class="feature-tag">🚪 2 входа</span>
+      <span class="feature-tag">🪟 Большие окна</span>
+      <span class="feature-tag">🔥 Отопление</span>
+      <span class="feature-tag">💧 Вода</span>
+      <span class="feature-tag">🚽 Туалет</span>
+      <span class="feature-tag">⭐ Хорошее состояние</span>
+    </div>
+  </div>
+  <div class="footer">
+    <div class="contacts">
+      <strong>Менеджер Мария</strong><br>
+      📞 +7 (914) 944-68-00<br>
+      ✉️ arendacity38@yandex.ru
+    </div>
+    <img class="logo-small" src="photos/logo.png" alt="Аренда Сити">
+  </div>
+</div>
+
+<!-- ====== SLIDE 5: 76 КВАРТАЛ, 1 ====== -->
+<div class="slide slide-object">
+  <div class="header">
+    <h2>📍 76-й квартал, 1 — под Сбербанком</h2>
+    <div class="price">7 000 000 ₽</div>
+  </div>
+  <div class="photo-gallery">
+    <div class="photo-main" id="main-76">
+      <img src="photos/76_1.jpg" alt="Коридор" id="img-76-1">
+    </div>
+    <div class="photo-thumbs">
+      <div class="photo-thumb active" onclick="switchPhoto('76', 1)"><img src="photos/76_1.jpg" alt=""></div>
+      <div class="photo-thumb" onclick="switchPhoto('76', 2)"><img src="photos/76_2.jpg" alt=""></div>
+      <div class="photo-thumb" onclick="switchPhoto('76', 3)"><img src="photos/76_3.jpg" alt=""></div>
+    </div>
+  </div>
+  <div class="info-area">
+    <div class="info-block">
+      <div class="label">Тип помещения</div>
+      <div class="value">Цокольное, вход через подъезд</div>
+    </div>
+    <div class="info-block">
+      <div class="label">Площадь</div>
+      <div class="value">311 м²</div>
+    </div>
+    <div class="info-block">
+      <div class="label">Локация</div>
+      <div class="value">Расположено под Сбербанком</div>
+    </div>
+    <div class="info-block">
+      <div class="label">Состояние</div>
+      <div class="value">Хорошее, с ремонтом</div>
+    </div>
+    <div class="features">
+      <span class="feature-tag">⚡ 60 кВт</span>
+      <span class="feature-tag">🔥 Отопление</span>
+      <span class="feature-tag">💧 Вода</span>
+      <span class="feature-tag">🏢 С ремонтом</span>
+      <span class="feature-tag">🚪 Вход через подъезд</span>
+    </div>
+  </div>
+  <div class="footer">
+    <div class="contacts">
+      <strong>Менеджер Мария</strong><br>
+      📞 +7 (914) 944-68-00<br>
+      ✉️ arendacity38@yandex.ru
+    </div>
+    <img class="logo-small" src="photos/logo.png" alt="Аренда Сити">
+  </div>
+</div>
+
+<!-- ====== SLIDE 6: 26 КВАРТАЛ, 2/1 ====== -->
+<div class="slide slide-object">
+  <div class="header">
+    <h2>📍 26-й квартал, 2/1 — отдельное здание</h2>
+    <div class="price">2 600 000 ₽</div>
+  </div>
+  <div class="photo-gallery">
+    <div class="photo-main" id="main-26">
+      <img src="photos/26_1.jpg" alt="Вид здания" id="img-26-1">
+    </div>
+    <div class="photo-thumbs">
+      <div class="photo-thumb active" onclick="switchPhoto('26', 1)"><img src="photos/26_1.jpg" alt=""></div>
+      <div class="photo-thumb" onclick="switchPhoto('26', 2)"><img src="photos/26_2.jpg" alt=""></div>
+    </div>
+  </div>
+  <div class="info-area">
+    <div class="info-block">
+      <div class="label">Тип объекта</div>
+      <div class="value">Отдельно стоящее здание на земле</div>
+    </div>
+    <div class="info-block">
+      <div class="label">Площадь</div>
+      <div class="value">52 м²</div>
+    </div>
+    <div class="info-block">
+      <div class="label">Электричество</div>
+      <div class="value">150 кВт</div>
+    </div>
+    <div class="info-block">
+      <div class="label">Возможности</div>
+      <div class="value">Увеличение участка до 4 соток, отдельный въезд</div>
+    </div>
+    <div class="features">
+      <span class="feature-tag">⚡ 150 кВт</span>
+      <span class="feature-tag">🌳 Земля до 4 соток</span>
+      <span class="feature-tag">🚗 Отдельный въезд</span>
+      <span class="feature-tag">🏠 Отдельное здание</span>
+    </div>
+  </div>
+  <div class="footer">
+    <div class="contacts">
+      <strong>Менеджер Мария</strong><br>
+      📞 +7 (914) 944-68-00<br>
+      ✉️ arendacity38@yandex.ru
+    </div>
+    <img class="logo-small" src="photos/logo.png" alt="Аренда Сити">
+  </div>
+</div>
+
+<script>
+function switchPhoto(id, num) {
+  var mainImg = document.getElementById('img-' + id + '-1');
+  var thumbContainer = document.getElementById('main-' + id).nextElementSibling;
+  var clickedThumb = thumbContainer.children[num - 1];
+  var newSrc = clickedThumb.querySelector('img').src;
+  mainImg.src = newSrc;
+  for (var t = 0; t < thumbContainer.children.length; t++) {
+    thumbContainer.children[t].classList.remove('active');
+  }
+  clickedThumb.classList.add('active');
+}
+</script>
+
+</body>
+</html>
